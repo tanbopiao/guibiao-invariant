@@ -96,7 +96,7 @@ class TestLedger(unittest.TestCase):
 
 class TestParseAction(unittest.TestCase):
     def test_samples_all_green(self):
-        # 直接复用回归监测判定，13/13 必须全绿
+        # 直接复用回归监测判定，16/16 必须全绿
         for sid, name, text, expect in SAMPLES:
             got = parse_action(text)
             if expect[0] == "tool":

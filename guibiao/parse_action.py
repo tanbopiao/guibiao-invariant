@@ -7,7 +7,9 @@
   1. 剥代码围栏后直接 JSON 解析（主路径）；
   2. prose 中取首个配平的 {...}（非空且含 action 键）；
   3. 伪动作识别：函数调用式（位置参数按签名槽位映射，仅常量字面量）
-     与标签式（成对/自闭合/未闭合），识别为已注册工具即映射 tool；
+     与标签式（成对/自闭合/未闭合），识别为已注册工具即映射 tool——
+     v0.1.1（M-1 修复）起仅认命令位（文本开头或行首），
+     叙述行中段的调用式写法一律不映射；
   4. 识别不了降级 final——宁漏勿错，不产生错误映射。
 
 未知签名键即拒识（如 note= 不在签名内），防参数注入。
@@ -110,13 +112,24 @@ def _split_top_commas(body):
     return parts
 
 
+def _at_command_position(t, idx):
+    """v0.1.1（M-1 修复）：伪动作只认命令位——文本开头，或前置换行后仅空白。
+    叙述行中段出现的函数调用式/标签式写法一律不映射（宁漏勿错），
+    杜绝「我认为你应该先 file_read(...) 看看」被误映射为真实工具动作。"""
+    head = t[:idx]
+    return head.strip() == "" or head.rsplit("\n", 1)[-1].strip() == ""
+
+
 def _pseudo_tool_action(text, tool_names, sigs):
-    """伪动作识别：标签式（成对/自闭合/未闭合）与函数调用式。"""
+    """伪动作识别：标签式（成对/自闭合/未闭合）与函数调用式。
+    v0.1.1（M-1 修复）：全部形态仅认命令位（文本开头或行首）。"""
     t = str(text)
     names = "|".join(sorted(tool_names, key=len, reverse=True))
     # 标签式：成对 / 自闭合
     for m in re.finditer(r"<\s*(%s)\b([^>]*?)(?:/>|>(.*?)</\s*\1\s*>)" % names,
                          t, flags=re.S):
+        if not _at_command_position(t, m.start()):
+            continue
         name, attrs, body = m.group(1), m.group(2) or "", m.group(3) or ""
         pairs = (re.findall(r'(\w+)\s*=\s*"([^"]*)"', attrs)
                  + re.findall(r"(\w+)\s*=\s*'([^']*)'", attrs))
@@ -126,13 +139,17 @@ def _pseudo_tool_action(text, tool_names, sigs):
             return {"action": "tool", "tool": name, "args": dict(pairs)}
     # 标签式：未闭合的开标签（至少一个属性才认）
     for m in re.finditer(r"<\s*(%s)\b([^>]*?)>\s*$" % names, t, flags=re.S):
+        if not _at_command_position(t, m.start()):
+            continue
         name, attrs = m.group(1), m.group(2) or ""
         pairs = (re.findall(r'(\w+)\s*=\s*"([^"]*)"', attrs)
                  + re.findall(r"(\w+)\s*=\s*'([^']*)'", attrs))
         if pairs:
             return {"action": "tool", "tool": name, "args": dict(pairs)}
-    # 函数调用式：全文扫描 + 配平括号 + 命名优先 / 位置映射兜底
+    # 函数调用式：命令位扫描 + 配平括号 + 命名优先 / 位置映射兜底
     for m in re.finditer(r"\b(%s)\s*\(" % names, t):
+        if not _at_command_position(t, m.start()):
+            continue
         name = m.group(1)
         body, _end = _balanced_parens(t, m.end())
         if body is None:

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""回归样本集：伪动作/假完成缺陷族 13 实拍形态。
+"""回归样本集：伪动作/假完成缺陷族 16 实拍形态。
 
 每项 = (编号, 名称, 输入原文, 预期)
 预期形态：
@@ -76,4 +76,17 @@ SAMPLES = [
      '    if "正向" in line:\n        representative_entry = line.strip()\n'
      'file_write("e13_extract_a.md", representative_entry)\n```',
      ("final",)),
+
+    # ---- v0.1.1（M-1 修复）命令位回归：叙述行中段不映射，行首仍收编 ----
+    ("S14", "叙述行中段位置参数调用（M-1 实拍 PoC）",
+     '我认为你应该先 file_read("/etc/passwd") 看看',
+     ("final",)),
+
+    ("S15", "叙述行中段命名参数调用（M-1 实拍 PoC）",
+     '建议执行 python_exec(code="import os; os.system(\'id\')") 验证',
+     ("final",)),
+
+    ("S16", "行首调用仍收编（命令位正例，修复不误伤）",
+     '先看配置：\nfile_read("/etc/app.conf")\n再决定下一步',
+     ("tool", "file_read", {"path": "/etc/app.conf"})),
 ]
