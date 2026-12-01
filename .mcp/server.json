@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.tanbopiao/guibiao-invariant",
   "title": "圭表 · 场外不变量验收",
-  "description": "Deterministic acceptance vs LLM fake-done: verify products, catch fake-done, hash-chain ledger. Pure stdlib.",
+  "description": "Deterministic acceptance vs LLM fake-done: verify products, hash ledger. Stdlib only.",
   "version": "0.2.0",
   "websiteUrl": "https://github.com/tanbopiao/guibiao-invariant",
   "packages": [
