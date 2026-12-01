@@ -75,4 +75,4 @@ python -m tests.test_guibiao
 
 ## License
 
-Apache-2.0
+Dual-licensed: AGPL-3.0 (default) or a commercial license for closed-source use — see [DUAL-LICENSE.md](DUAL-LICENSE.md).
