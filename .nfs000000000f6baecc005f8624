@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guibiao-invariant"
+version = "0.2.0"
+description = "Guibiao Invariant — deterministic acceptance toolkit against LLM fake-done: product verification, fake-done fallback, think-idle detection, hash-chain ledger, tolerant action parsing. Pure stdlib, zero dependencies. mcprush.com-f8b2a802852c66b89077262b"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "元极恒一 (tanbopiao)" }]
+keywords = ["mcp", "llm", "agent", "verification", "acceptance", "audit", "ledger", "yuanshu", "daotong"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/tanbopiao/guibiao-invariant"
+Repository = "https://github.com/tanbopiao/guibiao-invariant"
+
+[project.scripts]
+guibiao-mcp = "guibiao.mcp:main"
+
+[tool.setuptools]
+packages = ["guibiao"]

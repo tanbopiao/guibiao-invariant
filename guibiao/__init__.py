@@ -14,7 +14,7 @@
 纯标准库，零第三方依赖。Apache-2.0。
 """
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 
 from .products import verify_products
 from .fake_done import is_fake_done, FAKE_DONE_MSG

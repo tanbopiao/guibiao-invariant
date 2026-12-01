@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tanbopiao/guibiao-invariant",
+  "title": "圭表 · 场外不变量验收",
+  "description": "Deterministic acceptance against LLM fake-done: product verification, fake-done fallback, think-idle detection, hash-chain ledger, tolerant action parsing. Pure stdlib, zero deps.",
+  "version": "0.2.0",
+  "websiteUrl": "https://github.com/tanbopiao/guibiao-invariant",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "guibiao-invariant",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/tanbopiao/guibiao-invariant",
+    "source": "github"
+  }
+}
