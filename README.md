@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.tanbopiao/guibiao-invariant -->
 # 圭表 · 场外不变量验收工具集（guibiao-invariant）
 
 > 立表不移，任影千变；以不动量动。

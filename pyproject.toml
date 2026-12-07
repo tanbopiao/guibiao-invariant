@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "guibiao-invariant"
-version = "0.2.0"
+version = "0.2.1"
 description = "Guibiao Invariant — deterministic acceptance toolkit against LLM fake-done: product verification, fake-done fallback, think-idle detection, hash-chain ledger, tolerant action parsing. Pure stdlib, zero dependencies. mcprush.com-f8b2a802852c66b89077262b"
 readme = "README.md"
 requires-python = ">=3.8"

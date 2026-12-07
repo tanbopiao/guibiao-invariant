@@ -3,13 +3,13 @@
   "name": "io.github.tanbopiao/guibiao-invariant",
   "title": "圭表 · 场外不变量验收",
   "description": "Deterministic acceptance vs LLM fake-done: verify products, hash ledger. Stdlib only.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "websiteUrl": "https://github.com/tanbopiao/guibiao-invariant",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "guibiao-invariant",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "transport": {
         "type": "stdio"
       }
