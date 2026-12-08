@@ -1,6 +1,8 @@
 <!-- mcp-name: io.github.tanbopiao/guibiao-invariant -->
 # 圭表 · 场外不变量验收工具集（guibiao-invariant）
 
+[中文](README.md) | English
+
 > 立表不移，任影千变；以不动量动。
 
 针对 LLM 智能体「假完成」问题的确定性验收件。核心立场：
