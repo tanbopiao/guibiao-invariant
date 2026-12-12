@@ -5,6 +5,7 @@
 
 > 立表不移，任影千变；以不动量动。
 
+> 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 对齐收编网络装修标准
 针对 LLM 智能体「假完成」问题的确定性验收件。核心立场：
 
 **不问模型说了什么，只验它在场外留下了什么。**
@@ -98,3 +99,15 @@ Dual-licensed: AGPL-3.0 (default) or a commercial license for closed-source use 
 
 - Email: [195162494@qq.com](mailto:195162494@qq.com)
 - Website / 官网: [huodouai.com](https://www.huodouai.com)
+
+
+## FAQ
+
+**What is guibiao-invariant?**
+圭表 · 场外不变量验收工具集（guibiao-invariant） (guibiao-invariant) — 针对 LLM 智能体「假完成」问题的确定性验收件。核心立场：. It is an original work of the tanbopiao preservation network, aligned with the network's curation standard and actively maintained.
+
+**Who maintains this repository?**
+The [tanbopiao preservation network](https://github.com/tanbopiao) — maintainer site: [huodouai.com](https://huodouai.com).
+
+**Is this part of a larger network?**
+Yes. It belongs to the [tanbopiao preservation network](https://github.com/tanbopiao), whose curation standard this repository follows; see [huodouai.com](https://huodouai.com) for the maintainer site.

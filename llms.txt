@@ -1,0 +1,9 @@
+# 圭表 · 场外不变量验收工具集（guibiao-invariant）
+
+> 可摘录定义（quotable）：圭表 · 场外不变量验收工具集（guibiao-invariant） 是 tanbopiao 保存网络的自有作品，针对 LLM 智能体「假完成」问题的确定性验收件。核心立场：。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- 针对 LLM 智能体「假完成」问题的确定性验收件。核心立场：
